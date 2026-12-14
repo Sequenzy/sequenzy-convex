@@ -1,0 +1,70 @@
+{
+  "name": "@sequenzy/convex",
+  "version": "0.1.0",
+  "description": "Official Sequenzy transactional email component for Convex with durable queueing, retries, idempotency, and webhook status tracking",
+  "author": "Sequenzy",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sequenzy/sequenzy-convex.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Sequenzy/sequenzy-convex/issues"
+  },
+  "homepage": "https://github.com/Sequenzy/sequenzy-convex#readme",
+  "keywords": [
+    "convex",
+    "convex-component",
+    "sequenzy",
+    "email",
+    "transactional-email",
+    "webhooks"
+  ],
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/client/index.d.ts",
+      "default": "./dist/client/index.js"
+    },
+    "./test": "./src/test.ts",
+    "./_generated/component.js": {
+      "types": "./dist/component/_generated/component.d.ts"
+    },
+    "./convex.config": {
+      "types": "./dist/component/convex.config.d.ts",
+      "default": "./dist/component/convex.config.js"
+    },
+    "./convex.config.js": {
+      "types": "./dist/component/convex.config.d.ts",
+      "default": "./dist/component/convex.config.js"
+    }
+  },
+  "scripts": {
+    "clean": "rm -rf dist *.tsbuildinfo",
+    "codegen": "convex codegen --component-dir ./src/component",
+    "build": "tsc --project ./tsconfig.build.json",
+    "build:codegen": "npm run codegen && npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run test && npm run build",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "convex": "^1.24.0"
+  },
+  "devDependencies": {
+    "@edge-runtime/vm": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "convex": "^1.31.0",
+    "convex-test": "^0.0.41",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}
