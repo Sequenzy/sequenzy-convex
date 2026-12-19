@@ -12,5 +12,5 @@
     "verbatimModuleSyntax": false,
     "types": ["vite/client", "node"]
   },
-  "include": ["src"]
+  "include": ["src", "example/emails.test.ts"]
 }

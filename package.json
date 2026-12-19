@@ -51,9 +51,9 @@
     "codegen": "convex codegen --component-dir ./src/component",
     "build": "tsc --project ./tsconfig.build.json",
     "build:codegen": "npm run codegen && npm run build",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p example/convex",
     "test": "vitest run",
-    "check": "npm run typecheck && npm run test && npm run build",
+    "check": "npm run build && npm run typecheck && npm run test",
     "prepack": "npm run build"
   },
   "peerDependencies": {
