@@ -99,6 +99,10 @@ http.route({
 export default http;
 ```
 
+## Example App
+
+See [`example/`](./example) for a complete runnable Convex app with `sentEmails` and `emailEvents` tables, HTML and template sends, cancellation, signed webhook handling, and `convex-test` integration tests.
+
 ## Testing with `convex-test`
 
 ```ts
